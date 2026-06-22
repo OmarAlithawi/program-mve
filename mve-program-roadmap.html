@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Viable Engineer — program roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D; --ink-soft:#454C66; --muted:#6B7280;
+    --line:#DCDFE6; --paper:#F4F5F7; --surface:#FFFFFF;
+    --amber:#F4A825; --amber-soft:#FDF1D6; --amber-deep:#8A5A06;
+    --teal:#0E7C66; --teal-soft:#DCF0EA; --teal-deep:#0A5247;
+    --coral:#D85A30; --coral-soft:#FAECE7; --coral-deep:#712B13;
+    --sans:"Inter",system-ui,sans-serif;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(0deg,var(--paper),var(--paper)),
+      repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(20,33,61,.045) 39px,rgba(20,33,61,.045) 40px),
+      repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(20,33,61,.045) 39px,rgba(20,33,61,.045) 40px);}
+  .hero .wrap{padding:84px 24px 72px;position:relative;z-index:1}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--muted);margin-bottom:18px}
+  .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;max-width:17ch}
+  .hero h1 .hl{color:var(--amber-deep);background:linear-gradient(180deg,transparent 62%,var(--amber-soft) 62%);padding:0 .05em}
+  .hero p.lede{font-size:clamp(17px,2.2vw,21px);color:var(--ink-soft);max-width:62ch;margin-top:26px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .meta span{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+
+  section.block{padding:74px 0}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--amber-deep);margin-bottom:12px}
+  .h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.015em;line-height:1.1}
+  .sub{color:var(--ink-soft);font-size:17px;max-width:66ch;margin-top:14px}
+
+  /* value cards */
+  .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px 26px}
+  .vcard .vk{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .vcard h3{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.2;margin:13px 0 10px;letter-spacing:-.01em}
+  .vcard p{font-size:14px;color:var(--ink-soft);line-height:1.55}
+  .vcard .stat{font-family:var(--display);font-weight:700;font-size:30px;color:var(--amber-deep);letter-spacing:-.02em}
+
+  .map{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* phase header */
+  .phase{margin-top:58px}
+  .phase:first-of-type{margin-top:40px}
+  .phase-head{border-left:3px solid var(--amber);padding-left:16px;margin-bottom:28px}
+  .phase-head.teal{border-color:var(--teal)}
+  .phase-head.coral{border-color:var(--coral)}
+  .phase-tag{font-family:var(--mono);font-size:12px;color:var(--amber-deep)}
+  .phase-head.teal .phase-tag{color:var(--teal-deep)}
+  .phase-head.coral .phase-tag{color:var(--coral-deep)}
+  .phase-head h3{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.015em;margin:4px 0 6px}
+  .phase-head p{font-size:14.5px;color:var(--ink-soft);max-width:62ch}
+
+  /* phase 1 spine */
+  .path{position:relative;max-width:920px;margin:8px auto 0;padding:8px 0 12px}
+  .path::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;
+    background:repeating-linear-gradient(180deg,var(--line),var(--line) 7px,transparent 7px,transparent 14px);transform:translateX(-50%)}
+  .milestone{position:relative;padding:16px 0}
+  .ncard{position:relative;width:calc(50% - 46px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .ncard:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,33,61,.4);border-color:var(--amber)}
+  .milestone:nth-child(odd) .ncard{margin-right:auto}
+  .milestone:nth-child(even) .ncard{margin-left:auto}
+  .milestone:nth-child(odd) .ncard::after{content:"";position:absolute;top:32px;right:-46px;width:46px;height:2px;background:var(--line)}
+  .milestone:nth-child(even) .ncard::after{content:"";position:absolute;top:32px;left:-46px;width:46px;height:2px;background:var(--line)}
+  .dot{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--amber);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--amber);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:14px;color:var(--ink);z-index:2}
+  .ncard .stage{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .ncard h4{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.18}
+  .ncard .cap{font-size:14px;color:var(--ink-soft);margin:8px 0 13px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+
+  /* milestone badge */
+  .milestone-badge{display:flex;align-items:center;gap:14px;margin-top:22px;background:var(--amber-soft);border:1px solid var(--amber);border-radius:14px;padding:16px 20px}
+  .milestone-badge .flag{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:var(--amber);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .milestone-badge b{font-family:var(--display);font-weight:600;color:var(--amber-deep);font-size:15.5px}
+  .milestone-badge span{color:var(--amber-deep);font-size:14px;opacity:.92}
+  .milestone-badge.teal{background:var(--teal-soft);border-color:var(--teal)}
+  .milestone-badge.teal .flag{background:var(--teal);color:#fff}
+  .milestone-badge.teal b,.milestone-badge.teal span{color:var(--teal-deep)}
+
+  /* bridge */
+  .bridge{text-align:center;padding:36px 0 8px;color:var(--muted)}
+  .bridge .arw{font-size:22px;color:var(--line);display:block;margin-bottom:8px}
+  .bridge p{font-family:var(--display);font-weight:500;color:var(--ink);font-size:17px}
+
+  /* cadence loop */
+  .cadence{display:flex;align-items:stretch;gap:12px}
+  .beat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px}
+  .beat .bt{font-family:var(--mono);font-size:11px;color:var(--teal-deep);margin-bottom:8px}
+  .beat h4{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .beat p{font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
+  .loopback{display:flex;align-items:center;gap:14px;margin:16px 0 30px}
+  .loopback::before,.loopback::after{content:"";flex:1;border-top:2px dashed var(--line)}
+  .loopback .pill{font-family:var(--mono);font-size:12.5px;color:var(--teal-deep);background:var(--teal-soft);border:1px solid var(--teal);border-radius:999px;padding:6px 14px;white-space:nowrap}
+
+  /* levels */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .level{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .level .lv{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .level h4{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:7px 0 4px}
+  .level .cyc{font-family:var(--mono);font-size:11.5px;color:var(--teal-deep);background:var(--teal-soft);border-radius:6px;padding:3px 8px;display:inline-block;margin-bottom:12px}
+  .level p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .meter{display:flex;gap:6px;margin-top:16px}
+  .meter i{width:22px;height:5px;border-radius:3px;background:var(--line)}
+  .meter i.on{background:var(--teal)}
+
+  /* phase 3 */
+  .hard{display:flex;gap:14px;background:var(--coral-soft);border:1px solid var(--coral);border-radius:14px;padding:18px 20px;margin-bottom:26px}
+  .hard .hi{flex:0 0 auto;font-size:20px;color:var(--coral-deep);line-height:1.4}
+  .hard p{color:var(--coral-deep);font-size:14.5px;line-height:1.55}
+  .hard b{font-family:var(--display);font-weight:600}
+  .judge{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .jcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px;transition:transform .25s ease,border-color .25s ease}
+  .jcard:hover{transform:translateY(-3px);border-color:var(--coral)}
+  .jcard .jt{font-family:var(--mono);font-size:11.5px;color:var(--coral-deep);margin-bottom:9px}
+  .jcard h4{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+  .jcard p{font-size:13.5px;color:var(--ink-soft);margin-top:7px;line-height:1.5}
+  .insight{margin-top:18px;background:var(--teal-soft);border:1px solid var(--teal);border-radius:14px;padding:18px 20px}
+  .insight p{color:var(--teal-deep);font-size:14.5px;line-height:1.55}
+  .insight b{font-family:var(--display);font-weight:600}
+
+  /* graduation */
+  .grad{margin-top:34px;text-align:center;background:var(--ink);border:1px solid var(--ink);border-radius:20px;padding:40px 28px}
+  .grad .medal{width:58px;height:58px;border-radius:50%;background:var(--amber);color:var(--ink);font-size:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .grad .gt{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:8px}
+  .grad h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,32px);color:#fff;letter-spacing:-.02em}
+  .grad p{color:#C9CDDA;font-size:15.5px;max-width:58ch;margin:14px auto 0;line-height:1.55}
+  .grad .proof{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .grad .proof span{font-family:var(--mono);font-size:12px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:5px 11px}
+
+  /* outcome */
+  .outcome{background:var(--ink);color:#fff;padding:72px 0}
+  .outcome .kicker{color:var(--amber)}
+  .outcome .big{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.4vw,34px);line-height:1.3;letter-spacing:-.015em;max-width:27ch}
+  .outcome .big em{font-style:normal;color:var(--amber)}
+  .outcome .note{color:#AEB4C7;font-size:15px;margin-top:22px;max-width:58ch}
+
+  footer{padding:40px 0;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+  footer p{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+  body.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  body.js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:880px){.value-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){
+    .cadence{flex-direction:column}
+    .levels{grid-template-columns:1fr}
+    .judge{grid-template-columns:1fr}
+    .loopback::before,.loopback::after{display:none}
+    .loopback{justify-content:flex-start}
+    .path{max-width:100%}
+    .path::before{left:22px}
+    .ncard{width:auto;margin-left:58px!important;margin-right:0!important}
+    .milestone:nth-child(odd) .ncard::after,.milestone:nth-child(even) .ncard::after{display:none}
+    .dot{left:22px}
+  }
+  @media (max-width:560px){.value-grid{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    body.js .reveal{opacity:1;transform:none;transition:none}
+    .ncard,.jcard{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">minimal viable engineer · program roadmap</div>
+    <h1 class="reveal">Product people who <span class="hl">ship working MVPs</span> — without waiting on engineering.</h1>
+    <p class="lede reveal">The Minimal Viable Engineer program takes a product manager from zero to independently shipping a real, deployed product, then to shipping one every two weeks — and finally to the hardest skill of all: deciding what's actually worth building.</p>
+    <div class="meta reveal">
+      <span>3 phases</span>
+      <span>~2 weeks live</span>
+      <span>~couple of months self-paced</span>
+      <span>live · self-paced · build cadence</span>
+      <span>ends in independent product builders</span>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker reveal">why it's worth it</div>
+    <h2 class="h2 reveal">The business case, before the roadmap</h2>
+    <p class="sub reveal">Today the only way to find out if an idea works is to build it and ship it — so being wrong costs a full engineering build. This program puts that ability in product's hands, cheaply and repeatably.</p>
+    <div class="value-grid">
+      <div class="vcard reveal">
+        <div class="vk">cost to learn</div>
+        <div class="stat">10–30×</div>
+        <h3>Validate faster</h3>
+        <p>Testing an idea drops from weeks of engineering to days of product time — an order of magnitude cheaper to learn what's worth building.</p>
+      </div>
+      <div class="vcard reveal">
+        <div class="vk">capacity</div>
+        <h3>Engineering builds only what's proven</h3>
+        <p>Roughly a third of features never move their metric. Those die before a sprint starts, freeing your most expensive people for work that ships.</p>
+      </div>
+      <div class="vcard reveal">
+        <div class="vk">speed</div>
+        <h3>Ship without the queue</h3>
+        <p>Product validates and builds working software without waiting in the engineering backlog for every experiment.</p>
+      </div>
+      <div class="vcard reveal">
+        <div class="vk">judgment</div>
+        <h3>Builders with judgment</h3>
+        <p>The program ends with product people who can decide what's worth building and prove it — the rarest, most valuable combination.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map block">
+  <div class="wrap">
+    <div class="kicker reveal">the roadmap</div>
+    <h2 class="h2 reveal">From product manager to Minimal Viable Engineer</h2>
+    <p class="sub reveal">Three phases. Learn to build, make shipping a habit, and finally master the hardest skill of all — deciding what's actually worth building.</p>
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div class="phase-head reveal">
+        <div class="phase-tag">phase 1</div>
+        <h3>Foundations</h3>
+        <p>Learn to build, and prove it with a first real prototype. 8 live sessions plus self-paced practice, over ~10 weeks.</p>
+      </div>
+
+      <div class="path">
+        <div class="milestone reveal">
+          <div class="dot">01</div>
+          <div class="ncard">
+            <div class="stage">stage 01 · setup &amp; mindset</div>
+            <h4>A working machine and a clear target</h4>
+            <p class="cap">Tools installed and a shared understanding of what a prototype is for: learning fast, not polishing.</p>
+            <div class="chips"><span class="chip">VS Code</span><span class="chip">Node</span><span class="chip">npm</span><span class="chip">Git</span><span class="chip">GitHub</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">02</div>
+          <div class="ncard">
+            <div class="stage">stage 02 · define</div>
+            <h4>Turn an idea into a testable brief</h4>
+            <p class="cap">Find the business case, name the riskiest assumption, scope it to one flow, and map the edge cases — on a single page.</p>
+            <div class="chips"><span class="chip">business case</span><span class="chip">riskiest assumption</span><span class="chip">1-page brief</span><span class="chip">edge cases</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">03</div>
+          <div class="ncard">
+            <div class="stage">stage 03 · web foundations</div>
+            <h4>Build and run a real web page</h4>
+            <p class="cap">Understand how the web actually works — frontend, backend, and data — and make a page respond and pull in live information.</p>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">APIs</span><span class="chip">DevTools</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">04</div>
+          <div class="ncard">
+            <div class="stage">stage 04 · tooling</div>
+            <h4>Run projects and publish code</h4>
+            <p class="cap">Comfort with the terminal and version control — installing packages, saving work, and putting it online for others.</p>
+            <div class="chips"><span class="chip">terminal</span><span class="chip">npm</span><span class="chip">Git workflow</span><span class="chip">GitHub Pages</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">05</div>
+          <div class="ncard">
+            <div class="stage">stage 05 · react</div>
+            <h4>Build interactive interfaces</h4>
+            <p class="cap">The standard way modern UIs are built — components and state — including the different screens real software needs.</p>
+            <div class="chips"><span class="chip">components</span><span class="chip">props</span><span class="chip">state</span><span class="chip">JSX</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">06</div>
+          <div class="ncard">
+            <div class="stage">stage 06 · build fast with AI</div>
+            <h4>Generate a working app in an afternoon</h4>
+            <p class="cap">The speed unlock: direct AI tools to scaffold an app from a brief, then read and refine what they produce.</p>
+            <div class="chips"><span class="chip">v0</span><span class="chip">Lovable</span><span class="chip">Bolt</span><span class="chip">Cursor</span><span class="chip">prompt-to-build</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">07</div>
+          <div class="ncard">
+            <div class="stage">stage 07 · data</div>
+            <h4>Make prototypes work with real data</h4>
+            <p class="cap">Move past placeholder text — connect to an API or a live database so the prototype behaves like a real product.</p>
+            <div class="chips"><span class="chip">fetch</span><span class="chip">JSON</span><span class="chip">Supabase</span><span class="chip">mock data</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">08</div>
+          <div class="ncard">
+            <div class="stage">stage 08 · ship</div>
+            <h4>Deploy a live URL anyone can open</h4>
+            <p class="cap">Put the prototype on the web so stakeholders and test users can click it on any device — no setup on their end.</p>
+            <div class="chips"><span class="chip">Vercel</span><span class="chip">Netlify</span><span class="chip">live link</span></div>
+          </div>
+        </div>
+        <div class="milestone reveal">
+          <div class="dot">09</div>
+          <div class="ncard">
+            <div class="stage">stage 09 · MVC</div>
+            <h4>Crash course on Laravel</h4>
+            <p class="cap">Step up to a full MVC framework — see why it matters, and where it pays off versus the AI-built prototype.</p>
+            <div class="chips"><span class="chip">Laravel</span><span class="chip">MVC</span><span class="chip">ecosystem</span><span class="chip">trade-offs</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="milestone-badge reveal">
+        <div class="flag">&#9873;</div>
+        <div><b>Phase 1 capstone</b> &nbsp;<span>— a working prototype, validated with real users.</span></div>
+      </div>
+    </div>
+
+    <!-- BRIDGE -->
+    <div class="bridge reveal">
+      <span class="arw">&#8595;</span>
+      <p>Now they can build. Phase 2 makes it a habit.</p>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="phase-head teal reveal">
+        <div class="phase-tag">phase 2</div>
+        <h3>The MVP Engine</h3>
+        <p>Ship a working MVP every two weeks, leveling up each cycle. About three months of build cadence.</p>
+      </div>
+
+      <div class="cadence reveal">
+        <div class="beat"><div class="bt">days 1–2</div><h4>Define &amp; scope</h4><p>Brief, riskiest assumption, cut to one core value.</p></div>
+        <div class="beat"><div class="bt">days 3–9</div><h4>Build</h4><p>Scaffold with AI, own the code, wire real data.</p></div>
+        <div class="beat"><div class="bt">days 10–11</div><h4>Ship &amp; test</h4><p>Deploy live, test with real users.</p></div>
+        <div class="beat"><div class="bt">days 12–14</div><h4>Demo &amp; reflect</h4><p>Show it, log it, retro it.</p></div>
+      </div>
+      <div class="loopback reveal"><span class="pill">&#8635; repeats every two weeks</span></div>
+
+      <div class="levels">
+        <div class="level reveal">
+          <div class="lv">level 1</div>
+          <h4>Ship it</h4>
+          <div class="cyc">cycles 1–2</div>
+          <p>Single flow, simple data. Just finish and deploy on cadence.</p>
+          <div class="meter"><i class="on"></i><i></i><i></i></div>
+        </div>
+        <div class="level reveal">
+          <div class="lv">level 2</div>
+          <h4>Make it real</h4>
+          <div class="cyc">cycles 3–4</div>
+          <p>Multi-screen, a real database, and login. Persistent apps.</p>
+          <div class="meter"><i class="on"></i><i class="on"></i><i></i></div>
+        </div>
+        <div class="level reveal">
+          <div class="lv">level 3</div>
+          <h4>Make it matter</h4>
+          <div class="cyc">cycles 5–6</div>
+          <p>Real internal tools that people on your team actually use.</p>
+          <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div>
+      </div>
+
+      <div class="milestone-badge teal reveal">
+        <div class="flag">&#10003;</div>
+        <div><b>Execution mastery</b> &nbsp;<span>— ships a working MVP every two weeks, independently.</span></div>
+      </div>
+    </div>
+
+    <!-- BRIDGE -->
+    <div class="bridge reveal">
+      <span class="arw">&#8595;</span>
+      <p>But building isn't the hard part. Deciding what to build is.</p>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div class="phase-head coral reveal">
+        <div class="phase-tag">phase 3 · the hard part</div>
+        <h3>Deciding what to build</h3>
+        <p>The hardest skill in product: choosing what actually deserves to be built. Ongoing.</p>
+      </div>
+
+      <div class="hard reveal">
+        <div class="hi">&#9888;</div>
+        <p><b>This is the hardest part — and the most valuable.</b> There's no syllabus for judgment. Everything before it exists so a product person can earn the right to make this call with evidence instead of opinion.</p>
+      </div>
+
+      <div class="judge">
+        <div class="jcard reveal">
+          <div class="jt">discover</div>
+          <h4>Find the real problem</h4>
+          <p>Talk to users continuously. Separate what people say from what they do, and a problem worth solving from one that's merely asked for.</p>
+        </div>
+        <div class="jcard reveal">
+          <div class="jt">assess</div>
+          <h4>Size the opportunity</h4>
+          <p>Who has this problem, how badly, and how many of them? Is it big enough to matter — and is now the right time?</p>
+        </div>
+        <div class="jcard reveal">
+          <div class="jt">prioritize</div>
+          <h4>Choose, and say no</h4>
+          <p>Weigh impact against effort, and kill more than you keep. Saying no to good ideas is most of the job.</p>
+        </div>
+        <div class="jcard reveal">
+          <div class="jt">validate</div>
+          <h4>Test demand, then commit</h4>
+          <p>Use the building skill from phases 1–2 to put a cheap, real test in front of users before a team is ever committed.</p>
+        </div>
+      </div>
+
+      <div class="insight reveal">
+        <p><b>The payoff of the whole program:</b> because they can now build, they can prove demand for an idea before committing a team to it — the cheapest possible way to decide what's worth building.</p>
+      </div>
+
+      <div class="grad reveal">
+        <div class="medal">&#9733;</div>
+        <div class="gt">graduation</div>
+        <h3>Minimal Viable Engineer</h3>
+        <p>Decides what's worth building — and ships it. Independent product judgment paired with the ability to execute: the rarest, most valuable kind of product person.</p>
+        <div class="proof">
+          <span>knows what to build</span><span>builds it</span><span>ships on cadence</span><span>proves it with users</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="outcome">
+  <div class="wrap">
+    <div class="kicker reveal">the result</div>
+    <p class="big reveal">Product people who decide what's worth building — and <em>ship it themselves</em>, validated, every <em>two weeks</em>.</p>
+    <p class="note reveal">Not a one-off training. A standing capability — product judgment and execution — built into the people you already have.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>minimal viable engineer program · roadmap for leadership</p>
+    <p>phase 1 foundations · phase 2 mvp engine · phase 3 deciding what to build</p>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.add('js');
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+</script>
+</body>
+</html>
